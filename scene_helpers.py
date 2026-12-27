@@ -3,7 +3,6 @@
 import math
 import random
 
-from PIL import ImageDraw
 
 
 def crumb(draw, cx, cy, size=8, colour=(188, 112, 44)):
@@ -52,6 +51,7 @@ def sweat_drop(draw, cx, cy, size=18, colour=(140, 200, 235)):
 
 def add_morning_air(image):
     """Final pass: window dust plus a crumb trail across the counter."""
+    from PIL import ImageDraw
     draw = ImageDraw.Draw(image)
     dust_motes(draw, (660, 100, 920, 350))
     crumb_trail(draw, (430, 940), (820, 905), count=10)
